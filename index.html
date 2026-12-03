@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tech Face-Off 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="hero-bg" aria-hidden="true"></div>
+<div class="lights"><i></i><i></i></div>
+<p id="announce" hidden></p>
+<nav><b>TTA · TECH FACE-OFF</b><div><a href="#match">Match</a><a href="#teams">Teams</a><a href="#fixtures">Fixtures</a></div><a class="btn" href="register.html">Register</a></nav>
+<canvas id="cup" aria-hidden="true"></canvas>
+<main>
+<section id="home" class="hero">
+  <p class="eyebrow" data-event="eyebrow"></p>
+  <h1><b data-event="title1"></b><br><b data-event="title2"></b><br><span data-event="year"></span></h1>
+  <p class="tagline" data-event="tagline"></p>
+  <div id="countdown"></div>
+  <div class="actions"><a class="btn" href="register.html">Register now</a><a class="btn ghost" href="#teams">Explore teams</a></div>
+</section>
+<section id="match">
+  <div class="arena" aria-hidden="true"><i class="beam"></i><i class="flash"></i></div>
+  <header class="showdown"><p>Tech Talent Academy</p><h2>Football Showdown</h2></header>
+  <div class="versus watch">
+    <div class="side left"><img class="vs-logo" src="assets/students.png" alt="TTA Students crest"><div class="plate"><h3 id="exA"></h3><p>The Challengers</p></div></div>
+    <div class="vs-mid"><div id="vsSlot" class="vs-slot"></div><strong class="vs-word"><b>V</b><b>S</b></strong></div>
+    <div class="side right"><img class="vs-logo" src="assets/staff.png" alt="TTA Staff crest"><div class="plate"><h3 id="exB"></h3><p>The Masters</p></div></div>
+  </div>
+  <p class="motto">One Academy · One Passion</p>
+  <p id="exInfo"></p>
+</section>
+<section id="teams"><h2>Meet the teams</h2><div id="cards"></div></section>
+<section id="fixtures">
+  <h2>Four teams. One champion.</h2>
+  <div id="bracket" class="watch"></div>
+  <p id="champion" aria-live="polite"></p>
+  <div id="admin" hidden></div>
+  <div id="days"></div>
+  <div id="matches"></div>
+  <p id="rewards" hidden></p>
+</section>
+<section id="register">
+  <h2>Ready to represent your stack?</h2><p>Pick your team to register under it.</p>
+  <div id="picker"></div>
+  <a class="btn" href="register.html">Register now</a>
+</section>
+</main>
+<script src="config.js"></script><script src="store.js"></script><script src="app.js"></script><script src="bracket.js"></script><script src="content.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="trophy.js"></script>
+</body></html>
