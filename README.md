@@ -1,0 +1,7 @@
+# Tech Face-Off 2026
+Open this folder in VS Code and run index.html with Live Server.
+
+## Admin
+Open admin.html. Changes save as a draft in your browser. Use Preview, then Publish:
+it downloads a new config.js. Replace the old file and upload the site again.
+There is no login: leave admin.html and admin.js out of the public upload.

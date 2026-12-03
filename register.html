@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register · Tech Face-Off 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="reg">
+<header><b>TTA · TECH FACE-OFF REGISTRATION</b><a href="index.html">← Back to Event</a></header>
+<main>
+  <aside>
+    <p class="eyebrow">Tech Face-Off 2026</p>
+    <h1>Join the championship</h1>
+    <div class="chosen"><div id="badge"></div><h3 id="teamName"></h3><p id="teamField"></p></div>
+    <div><small id="stepText"></small><div class="bar"><i id="bar"></i></div></div>
+  </aside>
+  <div class="panel">
+    <div id="step1">
+      <h2>Choose your team</h2>
+      <p>Select the technology discipline you'd like to represent.</p>
+      <div id="choices"></div>
+      <button class="go" id="next" disabled>Continue to registration form</button>
+    </div>
+    <div id="step2" hidden>
+      <button class="back" id="change">← Change team</button>
+      <h2 id="title" tabindex="-1">Complete your registration</h2>
+      <p>Registration will be collected through our official Google Form. No account on this site or payment is needed here.</p>
+      <div id="form"></div>
+    </div>
+  </div>
+</main>
+<script src="config.js"></script><script src="store.js"></script><script src="register.js"></script>
+</body></html>
