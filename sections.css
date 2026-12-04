@@ -1,0 +1,37 @@
+/* Backgrounds for the bracket, schedule and fixtures */
+#fixtures{z-index:auto;padding:0;gap:0}
+.zone{position:relative;align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:30px;padding:100px 5vw}
+.zone>*{position:relative;z-index:2}
+.zone::before,.zone::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none}
+.zone::before{-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+
+/* Bracket: stadium at night with sweeping lights */
+.z-bracket::before{background:linear-gradient(#0b1030d9,#0b1030b3 50%,#0b1030e6),url(assets/pitch.jpg) center/cover}
+.z-bracket::after{background:conic-gradient(from 150deg at 12% 0,transparent,#6f9bff30 20deg,transparent 40deg),conic-gradient(from 170deg at 88% 0,transparent,#6f9bff30 20deg,transparent 40deg);animation:beams 5s ease-in-out infinite alternate}
+@keyframes beams{from{opacity:.35}to{opacity:1}}
+
+/* Schedule: tactics board with pitch markings */
+.z-days::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 500' fill='none' stroke='%236f9bff' stroke-opacity='.35' stroke-width='2'%3E%3Crect x='30' y='30' width='940' height='440'/%3E%3Cpath d='M500 30V470M30 140H170V360H30M970 140H830V360H970M30 200H85V300H30M970 200H915V300H970'/%3E%3Ccircle cx='500' cy='250' r='80'/%3E%3C/svg%3E") center/min(1300px,160%) no-repeat,repeating-linear-gradient(90deg,#14206a 0 90px,#101a58 90px 180px)}
+
+/* Fixtures: the arena */
+.z-matches::before{background:linear-gradient(#080b1fcc,#080b1f99 50%,#080b1fe6),url(assets/arena.jpg) center/cover}
+
+.zone-title{font:800 clamp(1.8rem,4vw,2.8rem) 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;letter-spacing:2px;text-align:center}
+.zone-title::after{content:"";display:block;width:70px;height:4px;margin:10px auto 0;border-radius:4px;background:#4d7cff;box-shadow:0 0 18px #4d7cff}
+
+#days div{background:#0b1030d9;border:1px solid #6f9bff55;border-top:4px solid #4d7cff;box-shadow:0 20px 50px #0007;backdrop-filter:blur(8px);transition:transform .25s}
+#days div:hover{transform:translateY(-6px)}
+#days p{border-bottom:1px solid #ffffff14}
+#days p:last-child{border:0}
+
+.fixture{position:relative;overflow:hidden;background:linear-gradient(160deg,#17225ce8,#0a0f30f2);border-color:#6f9bff40;box-shadow:0 20px 50px #0008}
+.fixture::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#2f7bff,#7da2ff,#2f7bff)}
+.fixture:nth-child(3)::before{background:linear-gradient(90deg,#2f7bff 50%,#ffc21c 50%)}
+.fixture:nth-child(3){background:linear-gradient(100deg,#17317fe8,#0a0f30f2 50%,#4a3608e8)}
+.fixture:nth-child(4)::before{background:linear-gradient(90deg,#b8860b,#ffe08a,#b8860b)}
+.fixture:nth-child(4){border-color:#ffc21c66;box-shadow:0 0 40px #ffc21c33}
+.fixture::after{content:"⚽";position:absolute;right:-24px;bottom:-34px;font-size:130px;opacity:.07;pointer-events:none}
+
+#bracket .match{box-shadow:0 20px 50px #0008;backdrop-filter:blur(8px)}
+#fixtures button.btn{border:0;color:#fff;font:700 1rem Inter,sans-serif}
+@media(max-width:700px){.zone{padding:70px 5vw;gap:22px}#days div{width:100%;min-width:0}}
