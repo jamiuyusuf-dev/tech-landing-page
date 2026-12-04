@@ -51,7 +51,7 @@
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${line(phone ? "M25 0V50H50V100" : "M0 25H50V50H100", m.final[0])}${line(phone ? "M75 0V50H50V100" : "M0 75H50V50H100", m.final[1])}</svg>
       <div class="decider">${card("final", m.final)}
       <div class="trophy ${champ ? "crowned" : ""}" style="--c:${champ ? champ.color : "#4d7cff"}"><span>🏆</span>${champ ? `<img src="${champ.logo}" alt=""><small>Champions</small><strong>${champ.name}</strong>` : "<small>Champion to be crowned</small>"}</div></div>`;
-    $("#champion").textContent = champ ? `${champ.name} are the Tech Face-Off 2026 champions!` : "";
+    $("#champion").textContent = champ ? `${champ.name} are the Tech Unwind 2026 champions!` : "";
     renderFixtures(m);
   }
 

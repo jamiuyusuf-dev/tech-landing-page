@@ -1,0 +1,20 @@
+.tu{text-align:center;position:relative;padding-left:5vw;padding-right:5vw}
+.tu h2::after{content:"";display:block;width:80px;height:5px;margin:12px auto 24px;border-radius:9px;background:linear-gradient(90deg,#5ef9f3,#4b3df5)}
+.tu-card{max-width:680px;margin:0 auto;padding:32px 24px;border-radius:24px;background:linear-gradient(145deg,#151c52e6,#0b1030e6);border:1px solid #5ef9f355;box-shadow:0 20px 50px #0008;line-height:1.7}
+.tu-grid{display:flex;flex-wrap:wrap;gap:32px;justify-content:center;align-items:flex-start;margin-top:24px}
+.tu figure{margin:0;flex:1 1 260px;max-width:420px;padding:10px;border-radius:22px;background:#151c52;border:1px solid #5ef9f344}
+.tu figure img{display:block;width:100%;height:auto;border-radius:14px}
+.tu figcaption{padding:14px 6px 6px;font-weight:700}
+.tu .rise{opacity:1}
+.js-rise .tu .rise{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s,box-shadow .3s}
+.js-rise .tu .rise.in{opacity:1;transform:none}
+.js-rise .tu figure.in:hover{transform:translateY(-8px);box-shadow:0 18px 45px #5ef9f340}
+@media(max-width:800px){nav{flex-wrap:wrap;row-gap:10px}nav div{display:flex;order:3;width:100%;gap:20px;overflow-x:auto;white-space:nowrap;font-size:14px}.hero{padding-top:130px}}
+@media(prefers-reduced-motion:reduce){.js-rise .tu .rise{opacity:1;transform:none;transition:none}}
+.tu-card p{margin:0 0 18px}
+.tu{scroll-margin-top:90px}
+@media(max-width:800px){.tu{scroll-margin-top:120px}}
+.viewer{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:12px;border:0;box-sizing:border-box;background:#050818f5}
+.viewer[open]{display:flex;flex-direction:column;gap:12px}
+.viewer button{align-self:flex-start;padding:12px 20px;border:0;border-radius:10px;background:#2563eb;color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+.viewer img{flex:1;min-height:0;width:100%;object-fit:contain}

@@ -1,4 +1,4 @@
-# Tech Face-Off 2026
+# Tech Unwind 2026
 Open this folder in VS Code and run index.html with Live Server.
 
 ## Admin

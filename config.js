@@ -1,6 +1,6 @@
 // Edit in admin.html, or here by hand
 const CONFIG = {
-  event: { eyebrow: "TTA presents · 15–16 December 2026", title1: "Tech", title2: "Face-Off", year: "2026", tagline: "Beyond the screen, onto the pitch. Four tech teams. Two days. One champion.", announcement: "", rewards: "" },
+  event: { eyebrow: "TTA presents · 15–16 December 2026", title1: "Tech", title2: "Unwind", year: "2026", tagline: "Beyond the screen, onto the pitch. Four tech teams. Two days. One champion.", announcement: "", rewards: "" },
   footer: { website: "https://tta.ng", contact: "", rules: "", privacy: "" },
   kickoff: "2026-12-15T00:00:00+01:00", // add the real kick-off time when confirmed
   googleForm: "https://docs.google.com/forms/d/e/1FAIpQLSeQ930vvpyw-g8-WkIxQo2n9pCWVaQ5iFvPHxAggMoaXCi3gQ/viewform?usp=publish-editor", // paste the published Google Form link here

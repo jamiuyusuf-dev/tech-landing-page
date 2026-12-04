@@ -2,17 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tech Face-Off 2026</title>
+<title>Tech Unwind 2026</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="fx.css">
 <link rel="stylesheet" href="sections.css">
+<link rel="stylesheet" href="unwind.css">
 </head>
 <body>
 <div class="hero-bg" aria-hidden="true"></div>
 <div class="lights"><i></i><i></i></div>
 <p id="announce" hidden></p>
-<nav><a class="brand" href="#home"><img class="tta" src="assets/tta.png" alt="TTA"><b>Tech Face-Off</b></a><div><a href="#match">Match</a><a href="#teams">Teams</a><a href="#fixtures">Fixtures</a></div><a class="btn" href="register.html">Register</a></nav>
+<nav><a class="brand" href="#home"><img class="tta" src="assets/tta.png" alt="TTA"><b>Tech Unwind</b></a><div><a href="#match">Match</a><a href="#teams">Teams</a><a href="#fixtures">Fixtures</a><a href="#about">About TTA</a><a href="#flyers">Flyers</a></div><a class="btn" href="register.html">Register</a></nav>
 <canvas id="cup" aria-hidden="true"></canvas>
 <main>
 <section id="home" class="hero">
@@ -52,6 +53,23 @@
   <p id="rewards" hidden></p>
   </div>
 </section>
+<section id="about" class="tu">
+  <h2>About TTA</h2>
+  <div class="tu-card rise">
+  <p>Tech Talent Academy (TTA) in Ijebu-Ode is focused on equipping youths with the knowledge and skills needed in the tech space. Its courses and programmes include software engineering, data, product design, robotics and a summer class for kids.</p>
+  <p><b>Why Tech Unwind?</b> It is our time to step away from the screen, play, connect and celebrate the end of the year together, with football and an end-of-year party.</p>
+  <p>64, Ibadan Road, Diadem Building, Ijebu-Ode, Ogun State<br>+234 808 446 9113 · info@tta.ng</p>
+  <a class="btn" href="https://tta.ng">Visit tta.ng</a>
+  </div>
+</section>
+<section id="flyers" class="tu">
+  <h2>Event flyers</h2>
+  <p>Tap a flyer to view it larger.</p>
+  <div class="tu-grid">
+    <figure class="rise"><a href="assets/football.jpg"><img src="assets/football.jpg" alt="Football match schedule flyer" loading="lazy"></a><figcaption>Football match · 15–16 December</figcaption></figure>
+    <figure class="rise"><a href="assets/party.jpg"><img src="assets/party.jpg" alt="End-of-year party flyer" loading="lazy"></a><figcaption>End-of-year party · 17 December, 3:00 PM · Karaoke 7:30 PM</figcaption></figure>
+  </div>
+</section>
 <section id="register">
   <h2>Ready to represent your stack?</h2><p>Pick your team to register under it.</p>
   <div id="picker"></div>
@@ -61,4 +79,5 @@
 <script src="config.js"></script><script src="store.js"></script><script src="app.js"></script><script src="bracket.js"></script><script src="content.js"></script><script src="fx.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module" src="trophy.js"></script>
+<script src="unwind.js"></script>
 </body></html>
