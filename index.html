@@ -4,6 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Tech Unwind 2026</title>
+    <!-- Critical: dark background before any external CSS loads, prevents white flash -->
+    <style>
+      html,body{background:#0b1030;margin:0}
+      #preloader{position:fixed;inset:0;z-index:9999;background:#0b1030;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity .5s ease,visibility .5s ease}
+      #preloader.done{opacity:0;visibility:hidden;pointer-events:none}
+      #preloader .pl-ball{font-size:3rem;animation:pl-bounce .75s ease-in-out infinite alternate}
+      #preloader .pl-label{color:#7da2ff;font-size:.8rem;letter-spacing:3px;text-transform:uppercase;font-family:Inter,system-ui,sans-serif}
+      #preloader .pl-bar{width:140px;height:3px;background:#ffffff15;border-radius:2px;overflow:hidden}
+      #preloader .pl-bar::after{content:'';display:block;height:100%;background:linear-gradient(90deg,#2563eb,#4d7cff);animation:pl-load 1.6s ease-in-out infinite}
+      @keyframes pl-bounce{from{transform:translateY(0)}to{transform:translateY(-20px)}}
+      @keyframes pl-load{0%{width:0;margin-left:0}50%{width:100%;margin-left:0}100%{width:0;margin-left:100%}}
+    </style>
     <link
       href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;700&display=swap"
       rel="stylesheet"
@@ -14,6 +26,11 @@
     <link rel="stylesheet" href="unwind.css" />
   </head>
   <body>
+    <div id="preloader" role="status" aria-label="Loading Tech Unwind">
+      <span class="pl-ball">⚽</span>
+      <p class="pl-label">Tech Unwind 2026</p>
+      <div class="pl-bar"></div>
+    </div>
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="lights"><i></i><i></i></div>
     <p id="announce" hidden></p>
@@ -161,5 +178,14 @@
     </script>
     <script src="cup.js"></script>
     <script src="unwind.js"></script>
+    <script>
+      (function () {
+        var pl = document.getElementById('preloader');
+        function dismiss() { pl.classList.add('done'); }
+        window.addEventListener('load', dismiss);
+        // Fallback: never block longer than 5 s on a slow network
+        setTimeout(dismiss, 5000);
+      })();
+    </script>
   </body>
 </html>
