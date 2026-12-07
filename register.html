@@ -5,6 +5,25 @@
 <title>Register · Tech Unwind 2026</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+/* ── Custom dropdown ── */
+.csel{position:relative}
+.csel-btn{width:100%;display:flex;align-items:center;gap:10px;background:#0e1440;border:1px solid #ffffff25;border-radius:8px;padding:12px 14px;color:#fff;font:400 1rem Inter,sans-serif;cursor:pointer;text-align:left;transition:border-color .15s}
+.csel-btn:hover{border-color:#ffffff50}
+.csel-btn:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+.csel-val{flex:1;display:flex;align-items:center;gap:9px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.csel-logo{width:26px;height:26px;object-fit:contain;mix-blend-mode:lighten;flex:none;border-radius:3px}
+.csel-dot{width:9px;height:9px;border-radius:50%;flex:none}
+.csel-chevron{margin-left:auto;flex:none;transition:transform .2s}
+.csel[data-open] .csel-chevron{transform:rotate(180deg)}
+.csel-list{position:absolute;top:calc(100% + 5px);left:0;right:0;z-index:200;background:#131a4a;border:1px solid #ffffff25;border-radius:10px;list-style:none;overflow:hidden;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .15s,transform .15s,visibility .15s;box-shadow:0 12px 40px #00000080}
+.csel[data-open] .csel-list{opacity:1;visibility:visible;transform:none}
+.csel-list li{display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer;border-left:3px solid transparent;transition:background .1s;font-size:.95rem}
+.csel-list li:hover{background:#ffffff0f}
+.csel-list li[aria-selected=true]{background:#ffffff0d;border-left-color:var(--li-c,#2563eb)}
+.csel-list li[aria-selected=true] .csel-name{color:#fff;font-weight:700}
+.csel-name{flex:1}
+</style>
 </head>
 <body class="reg">
 <main>

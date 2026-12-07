@@ -31,7 +31,8 @@ const CONFIG = {
   ],
   days: [
     ["December 15, 2026", ["Opening Ceremony", "Semi-Final 1", "Semi-Final 2"]],
-    ["December 16, 2026", ["TTA Students vs TTA Staff", "Grand Finale", "Awards Ceremony"]]
+    ["December 16, 2026", ["TTA Students vs TTA Staff", "Grand Finale"]],
+    ["December 17, 2026", ["Awards Ceremony"]]
   ]
 };
 

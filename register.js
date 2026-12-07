@@ -24,6 +24,61 @@ function show() {
   if (step === 2) renderForm();
 }
 
+function buildDropdown(anchor, name, options, selectedValue) {
+  const chevron = `<svg class="csel-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="#7da2ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const wrap = document.createElement("div");
+  wrap.className = "csel";
+  const hidden = document.createElement("input");
+  hidden.type = "hidden"; hidden.name = name; hidden.value = selectedValue;
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = "csel-btn"; btn.setAttribute("aria-haspopup", "listbox");
+  const ul = document.createElement("ul");
+  ul.className = "csel-list"; ul.setAttribute("role", "listbox");
+
+  function renderVal(opt) {
+    let inner = "";
+    if (opt.logo) inner += `<img class="csel-logo" src="${opt.logo}" alt="">`;
+    if (opt.color && !opt.logo) inner += `<span class="csel-dot" style="background:${opt.color}"></span>`;
+    inner += `<span class="csel-name">${opt.label}</span>`;
+    btn.innerHTML = `<span class="csel-val">${inner}</span>${chevron}`;
+  }
+
+  options.forEach(opt => {
+    const li = document.createElement("li");
+    li.setAttribute("role", "option");
+    li.style.setProperty("--li-c", opt.color || "#2563eb");
+    if (opt.logo) li.innerHTML = `<img class="csel-logo" src="${opt.logo}" alt="">`;
+    else if (opt.color) li.innerHTML = `<span class="csel-dot" style="background:${opt.color}"></span>`;
+    li.innerHTML += `<span class="csel-name">${opt.label}</span>`;
+    if (opt.label === selectedValue || opt.value === selectedValue) {
+      li.setAttribute("aria-selected", "true");
+      renderVal(opt);
+      hidden.value = opt.value || opt.label;
+    }
+    li.onclick = () => {
+      ul.querySelectorAll("li").forEach(l => l.removeAttribute("aria-selected"));
+      li.setAttribute("aria-selected", "true");
+      hidden.value = opt.value || opt.label;
+      renderVal(opt);
+      wrap.removeAttribute("data-open");
+      btn.setAttribute("aria-expanded", "false");
+    };
+    ul.append(li);
+  });
+
+  btn.onclick = () => {
+    const open = wrap.hasAttribute("data-open");
+    document.querySelectorAll(".csel[data-open]").forEach(c => { c.removeAttribute("data-open"); c.querySelector(".csel-btn").setAttribute("aria-expanded", "false"); });
+    if (!open) { wrap.setAttribute("data-open", ""); btn.setAttribute("aria-expanded", "true"); }
+  };
+  btn.onkeydown = e => {
+    if (e.key === "Escape") { wrap.removeAttribute("data-open"); btn.setAttribute("aria-expanded", "false"); }
+  };
+
+  wrap.append(btn, ul, hidden);
+  anchor.replaceWith(wrap);
+}
+
 function renderForm() {
   $("#title").textContent = `Register for ${team.name}`;
   $("#form").innerHTML = `<form class="rf" novalidate>
@@ -33,11 +88,31 @@ function renderForm() {
     <fieldset class="full"><legend>I am a</legend><div class="seg">
       <label><input type="radio" name="role" value="Student" checked><span>🎓 Student</span></label>
       <label><input type="radio" name="role" value="Staff"><span>💼 Staff</span></label></div></fieldset>
-    <div class="f"><label for="t">Your team</label><select id="t" name="team">${CONFIG.teams.map(t => `<option ${t.tag === team.tag ? "selected" : ""}>${t.name}</option>`).join("")}</select></div>
-    <div class="f"><label for="pos">Preferred position</label><select id="pos" name="position"><option>Striker</option><option>Midfielder</option><option>Defender</option><option>Goalkeeper</option><option>Any / Substitute</option></select></div>
+    <div class="f"><label>Your team</label><span id="csel-team"></span></div>
+    <div class="f"><label>Preferred position</label><span id="csel-pos"></span></div>
     <div class="f full"><label for="x">Anything we should know? <small>(optional)</small></label><textarea id="x" name="note" rows="3" placeholder="Jersey size, injuries, questions…"></textarea></div>
     <button class="go" type="submit">Register for the championship ⚽</button>
   </form>`;
+
+  buildDropdown(
+    $("#csel-team"),
+    "team",
+    CONFIG.teams.map(t => ({ label: t.name, value: t.name, color: t.color, logo: t.logo })),
+    team.name
+  );
+  buildDropdown(
+    $("#csel-pos"),
+    "position",
+    ["Striker", "Midfielder", "Defender", "Goalkeeper", "Any / Substitute"].map(p => ({ label: p, value: p })),
+    "Midfielder"
+  );
+
+  document.addEventListener("click", e => {
+    if (!e.target.closest(".csel")) {
+      document.querySelectorAll(".csel[data-open]").forEach(c => { c.removeAttribute("data-open"); c.querySelector(".csel-btn").setAttribute("aria-expanded", "false"); });
+    }
+  }, { capture: true });
+
   const f = $("#form form");
   f.onsubmit = async ev => {
     ev.preventDefault();
