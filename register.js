@@ -18,6 +18,7 @@ function show() {
   document.querySelectorAll("#choices button").forEach(b => b.setAttribute("aria-pressed", b.dataset.tag === team?.tag));
   $("#next").disabled = !team;
   $("#step1").hidden = step !== 1; $("#step2").hidden = step !== 2;
+  $("#change").hidden = step !== 2;
   $("#stepText").textContent = `STEP ${step} OF 2`; $("#bar").style.width = step * 50 + "%";
   history.replaceState(null, "", registerUrl(team));
   if (step === 2) renderForm();

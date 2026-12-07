@@ -3,8 +3,16 @@ const CONFIG = {
   event: { eyebrow: "TTA presents · 15–16 December 2026", title1: "Tech", title2: "Unwind", year: "2026", tagline: "Beyond the screen, onto the pitch. Four tech teams. Two days. One champion.", announcement: "", rewards: "" },
   footer: { website: "https://tta.ng", contact: "", rules: "", privacy: "" },
   kickoff: "2026-12-15T00:00:00+01:00", // add the real kick-off time when confirmed
-  formEntries: { name:"entry.1455270434", phone:"entry.467496371", email:"entry.569593225", team:"entry.193035287" },
-  googleForm: "https://docs.google.com/forms/d/e/1FAIpQLSeQ930vvpyw-g8-WkIxQo2n9pCWVaQ5iFvPHxAggMoaXCi3gQ/viewform?usp=publish-editor", // paste the published Google Form link here
+  formEntries: {
+    name: "entry.1998787003",
+    phone: "entry.1783870705",
+    email: "entry.57982630",
+    role: "entry.1748733415",
+    team: "entry.394755177",
+    position: "entry.1715103077",
+    note: "entry.94769913"
+  },
+  googleForm: "https://docs.google.com/forms/d/e/1FAIpQLSeQYWM6zJ_ndoU4J_yNgTNrlzfRrbn9tDZolNZVRZT05_bMWw/viewform",
   teams: [
     { name: "Frontend FC", tag: "FE", logo: "assets/fe.png", field: "Frontend & Web Development", color: "#3b82f6", line: "Built to innovate. Ready to dominate." },
     { name: "Design City FC", tag: "DC", logo: "assets/dc.jpg", field: "UI/UX & Graphic Design", color: "#facc15", line: "Creativity meets competition." },

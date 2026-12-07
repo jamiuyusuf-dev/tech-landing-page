@@ -15,7 +15,8 @@ section{min-height:100vh;display:flex;flex-direction:column;justify-content:cent
 .hero{align-items:flex-start;text-align:left;gap:18px}
 .hero-bg{position:absolute;top:0;left:0;width:100%;height:100vh;height:100svh;min-height:560px;z-index:0;pointer-events:none;background:linear-gradient(90deg,#0b1030e6 0%,#0b103088 45%,#0b103022 100%),url(assets/pitch.jpg) center bottom/cover no-repeat;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
 .eyebrow{color:#7da2ff;font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:.85rem}
-#cup{position:fixed;left:0;top:0;width:min(34vw,400px);aspect-ratio:1;pointer-events:none;z-index:1;will-change:transform}
+#cup{position:fixed;left:0;top:0;width:min(34vw,400px);aspect-ratio:1;pointer-events:none;z-index:1;opacity:0;will-change:transform;background:url(assets/trophy-fallback.webp) center/contain no-repeat}
+#cup.has-model{background-image:none}
 .lights i{position:fixed;top:-20vh;width:22vw;height:130vh;background:linear-gradient(#9bb8ff40,transparent 75%);filter:blur(25px);transform-origin:top;animation:sweep 7s ease-in-out infinite alternate}
 .lights i:first-child{left:5vw}.lights i:last-child{right:5vw;animation-delay:-7s}
 @keyframes sweep{from{rotate:-28deg}to{rotate:28deg}}
@@ -119,7 +120,6 @@ section{min-height:100vh;display:flex;flex-direction:column;justify-content:cent
 .match li a:hover span{text-decoration:underline}
 .team-link{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#4d7cff}
 .reg{min-height:100vh;display:flex;flex-direction:column}
-.reg header{display:flex;justify-content:space-between;gap:16px;padding:18px 5vw;background:#080b1f;font-size:.9rem}
 .reg main{flex:1;display:grid;grid-template-columns:1fr 1fr}
 .reg aside{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:30px;padding:40px 6vw 50px;background:linear-gradient(#04101fcc,#04101f55 45%,#04101fdd),url(assets/pitch-top.jpg) 50%/cover}
 .reg .home{color:#fff;font:700 .9rem Inter,sans-serif;opacity:.85;width:max-content}
@@ -142,7 +142,10 @@ section{min-height:100vh;display:flex;flex-direction:column;justify-content:cent
 #choices .logo{max-width:130px;mix-blend-mode:normal;background:#0b1030;-webkit-mask:none;mask:none;clip-path:ellipse(44% 50%)}
 .go{display:block;width:100%;margin-top:20px;padding:16px;background:#2563eb;color:#fff;border:0;border-radius:8px;font:700 1rem Inter,sans-serif;text-align:center;cursor:pointer}
 .go:disabled{opacity:.45;cursor:not-allowed}
-.back{background:none;border:0;color:#2563eb;font:700 .95rem Inter,sans-serif;cursor:pointer;margin-bottom:20px}
+.registration-actions{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.registration-actions a{margin-inline-start:auto}
+.registration-actions .back{background:none;border:0;color:#2563eb;font:700 .95rem Inter,sans-serif;cursor:pointer}
+.registration-actions .back:hover{text-decoration:underline}
 .panel .notice{background:#fff4c2;border:1px solid #ead77a;border-radius:8px;padding:16px;color:#5c4a00}
 .notice a{text-decoration:underline}
 #form iframe{display:none}

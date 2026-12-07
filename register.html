@@ -7,7 +7,6 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="reg">
-<header><a class="brand" href="index.html"><img class="tta" src="assets/tta.png" alt="TTA"><b>Tech Unwind Registration</b></a><a href="index.html">← Back to Event</a></header>
 <main>
   <aside>
     <p class="eyebrow">Tech Unwind 2026</p>
@@ -16,6 +15,10 @@
     <div><small id="stepText"></small><div class="bar"><i id="bar"></i></div></div>
   </aside>
   <div class="panel">
+    <div class="registration-actions">
+      <button class="back" id="change" type="button" hidden>← Change team</button>
+      <a class="back" href="index.html">← Back to Event</a>
+    </div>
     <div id="step1">
       <h2>Choose your team</h2>
       <p>Select the technology discipline you'd like to represent.</p>
@@ -23,7 +26,6 @@
       <button class="go" id="next" disabled>Continue to registration form</button>
     </div>
     <div id="step2" hidden>
-      <button class="back" id="change">← Change team</button>
       <h2 id="title" tabindex="-1">Complete your registration</h2>
       <p class="lead">Fill in your details below. It takes under a minute.</p>
       <div id="form"></div>
