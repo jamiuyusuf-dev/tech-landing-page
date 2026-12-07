@@ -150,7 +150,7 @@ function anchors(wC) {
     return { x: r.left + r.width / 2, y: scrollY + r.top + r.height / 2, k: Math.min(1.5, r.height / (SPAN * wC)) };
   };
   return [
-    mobile ? frac(0, .5, .27, .36) : frac(0, .76, .5, .66),
+    mobile ? (() => { const r = $q(".hero h1").getBoundingClientRect(); return { x: .78 * W, y: scrollY + r.top + r.height / 2, k: .3 * H / (SPAN * wC) }; })() : frac(0, .76, .5, .66),
     slot("#vsSlot", frac(1, .5, .5, .4)),
     slot("#cupSlot", frac(2, .5, .5, .5)),
     mobile ? frac(3, .88, .12, .2) : frac(3, .92, .5, .3),

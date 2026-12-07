@@ -11,7 +11,7 @@
 @keyframes beams{from{opacity:.35}to{opacity:1}}
 
 /* Schedule: tactics board with pitch markings */
-.z-days::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 500' fill='none' stroke='%236f9bff' stroke-opacity='.35' stroke-width='2'%3E%3Crect x='30' y='30' width='940' height='440'/%3E%3Cpath d='M500 30V470M30 140H170V360H30M970 140H830V360H970M30 200H85V300H30M970 200H915V300H970'/%3E%3Ccircle cx='500' cy='250' r='80'/%3E%3C/svg%3E") center/min(1300px,160%) no-repeat,repeating-linear-gradient(90deg,#14206a 0 90px,#101a58 90px 180px)}
+.z-days::before{background:linear-gradient(#050b1ccc,#050b1c66 30%,#050b1c66 70%,#050b1ccc),url(assets/pitch-top.jpg) center/cover no-repeat}
 
 /* Fixtures: the arena */
 .z-matches::before{background:linear-gradient(#080b1fcc,#080b1f99 50%,#080b1fe6),url(assets/arena.jpg) center/cover}

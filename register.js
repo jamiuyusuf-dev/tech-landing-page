@@ -25,18 +25,43 @@ function show() {
 
 function renderForm() {
   $("#title").textContent = `Register for ${team.name}`;
-  if (!CONFIG.googleForm) {
-    $("#form").innerHTML = '<p class="notice">The registration form link hasn\'t been published yet. Check back soon, or contact Tech Talent Academy via <a href="https://tta.ng" target="_blank" rel="noopener">tta.ng</a>.</p>';
-    return;
-  }
-  const url = new URL(CONFIG.googleForm);
-  // In a Google "pre-filled link", any answer typed as TEAM becomes the chosen team
-  for (const [key, value] of [...url.searchParams]) if (value === "TEAM") url.searchParams.set(key, team.name);
-  const open = `<a class="go" href="${url.href}" target="_blank" rel="noopener">Open the form in a new tab</a>`;
-  // Only full docs.google.com links can be embedded
-  if (url.hostname !== "docs.google.com") { $("#form").innerHTML = open; return; }
-  url.searchParams.set("embedded", "true");
-  $("#form").innerHTML = `<iframe src="${url.href}" title="Registration form"></iframe>${open}`;
+  $("#form").innerHTML = `<form class="rf" novalidate>
+    <div class="f full"><label for="n">Full name</label><input id="n" name="name" autocomplete="name" placeholder="e.g. Ada Okafor" required><span class="err"></span></div>
+    <div class="f"><label for="p">WhatsApp number</label><input id="p" name="phone" type="tel" autocomplete="tel" placeholder="0801 234 5678" required><span class="err"></span></div>
+    <div class="f"><label for="m">Email</label><input id="m" name="email" type="email" autocomplete="email" placeholder="you@email.com" required><span class="err"></span></div>
+    <fieldset class="full"><legend>I am a</legend><div class="seg">
+      <label><input type="radio" name="role" value="Student" checked><span>🎓 Student</span></label>
+      <label><input type="radio" name="role" value="Staff"><span>💼 Staff</span></label></div></fieldset>
+    <div class="f"><label for="t">Your team</label><select id="t" name="team">${CONFIG.teams.map(t => `<option ${t.tag === team.tag ? "selected" : ""}>${t.name}</option>`).join("")}</select></div>
+    <div class="f"><label for="pos">Preferred position</label><select id="pos" name="position"><option>Striker</option><option>Midfielder</option><option>Defender</option><option>Goalkeeper</option><option>Any / Substitute</option></select></div>
+    <div class="f full"><label for="x">Anything we should know? <small>(optional)</small></label><textarea id="x" name="note" rows="3" placeholder="Jersey size, injuries, questions…"></textarea></div>
+    <button class="go" type="submit">Register for the championship ⚽</button>
+  </form>`;
+  const f = $("#form form");
+  f.onsubmit = async ev => {
+    ev.preventDefault();
+    let ok = true;
+    [["n", v => v.trim().length > 1, "Enter your full name"], ["p", v => v.replace(/\D/g, "").length >= 10, "Enter a valid phone number"], ["m", v => /^\S+@\S+\.\S+$/.test(v), "Enter a valid email"]].forEach(([id, test, msg]) => {
+      const el = f.querySelector("#" + id), good = test(el.value);
+      el.parentNode.classList.toggle("bad", !good); el.parentNode.querySelector(".err").textContent = good ? "" : msg; if (!good) ok = false;
+    });
+    if (!ok) return f.querySelector(".bad input").focus();
+    const data = Object.fromEntries(new FormData(f));
+    const btn = f.querySelector(".go"); btn.disabled = true; btn.textContent = "Sending…";
+    await submit(data);
+    $("#form").innerHTML = `<div class="sent"><div class="tick">✓</div><h3>You're in, ${data.name.split(" ")[0]}!</h3><p>You're registered for <b>${data.team}</b>. We'll contact you on WhatsApp with match details.</p><a class="go" href="index.html">Back to the event</a></div>`;
+  };
+}
+// Sends the answers to the Google Form behind the scenes (no Google look).
+// Fill CONFIG.formEntries in config.js, e.g. { name:"entry.123", phone:"entry.456", ... }
+async function submit(d) {
+  const map = CONFIG.formEntries, url = CONFIG.googleForm;
+  const saved = JSON.parse(localStorage.getItem("tu-registrations") || "[]"); saved.push({ ...d, at: new Date().toISOString() });
+  try { localStorage.setItem("tu-registrations", JSON.stringify(saved)); } catch (e) {}
+  if (!map || !url) return;
+  const body = new FormData();
+  for (const [k, id] of Object.entries(map)) if (d[k] !== undefined) body.append(id, d[k]);
+  try { await fetch(url.replace(/\/viewform.*$/, "/formResponse"), { method: "POST", mode: "no-cors", body }); } catch (e) {}
 }
 $("#next").onclick = () => { step = 2; show(); $("#title").focus(); };
 $("#change").onclick = () => { step = 1; show(); };
