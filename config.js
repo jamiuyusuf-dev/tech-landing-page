@@ -90,7 +90,7 @@ const CONFIG = {
       "title": "Semi-Final 1",
       "date": "2026-12-15",
       "time": "",
-      "venue": ""
+      "venue": "Otunba Dipo Dina Stadium"
     },
     {
       "id": "sf2",
@@ -98,7 +98,7 @@ const CONFIG = {
       "title": "Semi-Final 2",
       "date": "2026-12-15",
       "time": "",
-      "venue": ""
+      "venue": "Otunba Dipo Dina Stadium"
     },
     {
       "id": "ex",
@@ -110,7 +110,7 @@ const CONFIG = {
       ],
       "date": "2026-12-16",
       "time": "",
-      "venue": ""
+      "venue": "Otunba Dipo Dina Stadium"
     },
     {
       "id": "final",
@@ -118,7 +118,7 @@ const CONFIG = {
       "title": "Grand Finale",
       "date": "2026-12-16",
       "time": "",
-      "venue": ""
+      "venue": "Otunba Dipo Dina Stadium"
     }
   ],
   "days": [
