@@ -74,7 +74,11 @@ const CONFIG = {
       ],
       "pens": null
     },
-    "sf2": null,
+    "sf2": {
+      "score": [
+        2,
+        3
+      ],
     "final": null
   },
   "fixtures": [
