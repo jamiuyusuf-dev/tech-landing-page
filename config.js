@@ -79,6 +79,8 @@ const CONFIG = {
         2,
         3
       ],
+      "pens": null
+    },
     "final": null
   },
   "fixtures": [
