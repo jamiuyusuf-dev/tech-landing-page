@@ -3,7 +3,7 @@
   const canvas = document.getElementById("cup");
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const heroTitle = document.querySelector(".hero h1");
-  const cards = document.getElementById("cards");
+  const winnerSection = document.getElementById("teams");
   const ease = t => t * t * (3 - 2 * t);
   const clamp = t => Math.min(1, Math.max(0, t));
 
@@ -44,7 +44,7 @@
     return [
       hero,
       slot("vsSlot", section("match", .5, .5, .4)),
-      slot("cupSlot", section("teams", .5, .5, .5)),
+      section("teams", .5, .5, .5),
       mobile ? section("fixtures", .88, .12, .2) : section("fixtures", .92, .5, .3),
       mobile ? section("register", .86, .72, .25) : section("register", .84, .55, .55)
     ];
@@ -57,6 +57,11 @@
     if (!width || window.holdCup) { canvas.style.opacity = 0; return; }
 
     const height = innerHeight, scroll = scrollY;
+    const winnerRect = winnerSection.getBoundingClientRect();
+    if (winnerRect.top < height && winnerRect.bottom > 0) {
+      canvas.style.opacity = 0;
+      return;
+    }
     const stops = anchors(width);
     // Short sections at the top and bottom may never reach the viewport center.
     const maxScroll = document.documentElement.scrollHeight - height;
@@ -72,8 +77,6 @@
     const y = from.y + (to.y - from.y) * blend - scroll;
     x = x === undefined || calm ? targetX : x + (targetX - x) * .12;
     scale = scale === undefined || calm ? targetScale : scale + (targetScale - scale) * .12;
-
-    cards.classList.toggle("faced", Math.abs(y - (stops[2].y - scroll)) < height * .2 && Math.abs(scroll - scrollStops[2]) < height * .45);
 
     if (introStart === undefined) introStart = ms;
     const intro = calm ? 1 : clamp((ms - introStart) / 1500);

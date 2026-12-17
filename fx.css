@@ -19,6 +19,18 @@ body.slam #home h1{animation:slamTitle .6s .45s cubic-bezier(.2,.9,.3,1.3) both}
 #home,#teams{z-index:auto}
 #home>:not(.smoke){position:relative;z-index:2}
 #teams>:not(.takeover){position:relative;z-index:2}
+#teams{isolation:isolate;overflow:hidden;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--c,#3b82f6) 22%,transparent),transparent 62%)}
+.winner-panel{position:relative;isolation:isolate;width:min(680px,100%);padding:42px 28px 38px;border:1px solid color-mix(in srgb,var(--c,#3b82f6) 65%,#fff 15%);border-radius:24px;background:linear-gradient(160deg,#11194de8,#050820f2);box-shadow:0 0 80px color-mix(in srgb,var(--c,#3b82f6) 25%,transparent),0 24px 70px #0009;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;overflow:hidden}
+.winner-panel::before{content:"";position:absolute;inset:-40%;z-index:-1;background:radial-gradient(circle at 50% 32%,color-mix(in srgb,var(--c,#3b82f6) 46%,transparent),transparent 42%);opacity:.65;animation:winnerGlow 5s ease-in-out infinite alternate}
+.winner-panel::after{content:"✦   ✦   ✦";position:absolute;top:22px;left:0;right:0;color:#ffd45e;letter-spacing:4em;font-size:.8rem;opacity:.8}
+.winner-kicker{color:#ffd45e;text-transform:uppercase;letter-spacing:.28em;font-weight:700;font-size:.82rem}
+.winner-cup{font-size:clamp(3rem,10vw,5rem);filter:drop-shadow(0 0 22px #ffd45e);animation:rise 1s both}
+.winner-logo{width:min(360px,76vw);max-height:34vh;object-fit:contain;mix-blend-mode:lighten;filter:drop-shadow(0 0 30px var(--c,#3b82f6));animation:rise 1.15s .1s both}
+.winner-label{color:#ffd45e;text-transform:uppercase;letter-spacing:.5em;font-weight:700;font-size:.8rem}
+.winner-panel h2{font-size:clamp(3rem,8vw,5.5rem);color:var(--c,#3b82f6);text-shadow:0 0 28px color-mix(in srgb,var(--c,#3b82f6) 60%,transparent)}
+.winner-result{font-weight:700;font-size:clamp(1rem,2vw,1.25rem);color:#dce5ff}
+.winner-link{margin-top:12px}
+@keyframes winnerGlow{from{transform:scale(.9);opacity:.4}to{transform:scale(1.1);opacity:.8}}
 .takeover{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .45s,background-color .45s;background:radial-gradient(circle,color-mix(in srgb,var(--c,#2563eb) 55%,transparent),transparent 72%);-webkit-mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent)}
 .takeover.on{opacity:1}
 .takeover img{position:absolute;left:50%;top:50%;width:min(90vw,900px);translate:-50% -50%;opacity:.16;scale:.8;transition:scale .8s}

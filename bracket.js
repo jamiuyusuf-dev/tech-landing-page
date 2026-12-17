@@ -32,14 +32,21 @@
   }
 
   function renderFixtures(m) {
-    $("#matches").innerHTML = CONFIG.fixtures.map(f => {
-      const pair = f.teams || m[f.id].map(tag => { const t = team(tag); return t && `<a class="team-link" href="${registerUrl(t)}"><img src="${t.logo}" alt="">${t.name}</a>`; });
+    $("#matches").innerHTML = CONFIG.fixtures.filter(f => f.id !== "ex").map(f => {
+      const tags = f.teams ? null : m[f.id], pair = f.teams || tags;
       const r = f.teams ? null : state[f.id], win = r && winner(m[f.id], r);
       const status = win ? "Completed" : pair[0] && pair[1] ? "Scheduled" : state.draw ? "Awaiting winners" : "Awaiting draw";
-      const score = win ? `<p class="result">${r.score[0]} – ${r.score[1]}${r.pens && r.score[0] === r.score[1] ? ` (${r.pens[0]} – ${r.pens[1]} pens)` : ""}</p>` : "";
+      const side = (tag, i) => {
+        const t = team(tag);
+        if (!t) return `<div class="team-side"><span>TBD</span></div>`;
+        const link = `<a class="team-link" href="${registerUrl(t)}"><img src="${t.logo}" alt="${t.name} logo"><span>${t.name}</span></a>`;
+        return `<div class="team-side" style="--c:${t.color}">${link}${win ? `<b class="team-score" aria-label="${t.name} score">${r.score[i]}</b>` : ""}</div>`;
+      };
+      const pairing = f.teams ? `${pair[0]} <i>vs</i> ${pair[1]}` : `${side(pair[0], 0)}<i>vs</i>${side(pair[1], 1)}`;
+      const score = win && r.pens && r.score[0] === r.score[1] ? `<p class="result">${r.pens[0]} – ${r.pens[1]} pens</p>` : "";
       const info = [["Date", isNaN(Date.parse(f.date)) ? f.date : new Date(f.date + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })], ["Time", f.time], ["Venue", f.venue]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v || "To Be Announced"}</dd></div>`).join("");
       return `<article class="fixture"><header><small>${f.type}</small><em class="${status === "Scheduled" ? "live" : ""}">${status}</em></header>
-        <h3>${f.title}</h3><p class="${f.teams ? "" : "pairing"}">${pair[0] || "TBD"} <i>vs</i> ${pair[1] || "TBD"}</p>${score}<dl>${info}</dl></article>`;
+        <h3>${f.title}</h3><div class="${f.teams ? "" : "pairing"}">${pairing}</div>${score}<dl>${info}</dl></article>`;
     }).join("");
   }
 

@@ -224,10 +224,13 @@ h1 .tt{white-space:nowrap}
 @media(max-width:700px){.versus{grid-template-columns:1fr 1fr;gap:10px}.vs-mid{grid-column:1/-1;grid-row:1}.side.left{grid-column:1;grid-row:2}.side.right{grid-column:2;grid-row:2}.vs-slot{height:92px}.showdown p,.motto{letter-spacing:.2em}}
 
 /* Semi-final logos */
-.fixture .pairing{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;font-weight:700}
+.fixture .pairing{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;text-align:center;font-weight:700}
+.pairing .team-side{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-width:0}
+.pairing .team-side:last-child{flex-direction:row-reverse;justify-content:flex-start}
 .pairing .team-link{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none}
 .pairing img{width:100%;max-width:130px;height:110px;object-fit:contain}
 .pairing img[src$=".jpg"]{mix-blend-mode:lighten;-webkit-mask:radial-gradient(closest-side,#000 80%,transparent);mask:radial-gradient(closest-side,#000 80%,transparent)}
+.pairing .team-score{display:grid;place-items:center;flex:0 0 52px;width:52px;height:52px;border:2px solid var(--c,#4d7cff);border-radius:50%;background:#080d2be8;color:#fff;font:800 1.6rem 'Barlow Condensed',Impact,sans-serif;box-shadow:0 0 18px color-mix(in srgb,var(--c,#4d7cff) 55%,transparent)}
 
 /* School "tta" mark in the top bar */
 .brand{display:flex;align-items:center;gap:14px}

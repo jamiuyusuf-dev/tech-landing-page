@@ -64,8 +64,8 @@ const CONFIG = {
     "draw": [
       "FE",
       "BE",
-      "DT",
-      "DC"
+      "DC",
+      "DT"
     ],
     "sf1": {
       "score": [
@@ -76,12 +76,21 @@ const CONFIG = {
     },
     "sf2": {
       "score": [
-        2,
-        3
+        3,
+        2
       ],
       "pens": null
     },
-    "final": null
+    "final": {
+      "score": [
+        1,
+        1
+      ],
+      "pens": [
+        5,
+        4
+      ]
+    }
   },
   "fixtures": [
     {

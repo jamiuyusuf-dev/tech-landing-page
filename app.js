@@ -4,22 +4,33 @@ const setCupColor = hex => window.cupRim = hex;
 const make = (parent, tag, html, cls) => { const e = document.createElement(tag); e.innerHTML = html; if (cls) e.className = cls; parent.append(e); return e; };
 
 CONFIG.teams.forEach((t, i) => {
-  if (i === 2) make($("#cards"), "div", "", "cup-slot").id = "cupSlot";
-  const card = make($("#cards"), "article", `<img class="logo" src="${t.logo}" alt="${t.name} logo"><h3>${t.name}</h3><small>${t.field}</small><p>${t.line}</p><a class="join" href="${registerUrl(t)}" aria-label="Join ${t.name}">Join team</a>`, "card " + (i < 2 ? "l" : "r"));
-  card.style.setProperty("--c", t.color);
-  const base = () => !$("#cards").classList.contains("faced") || matchMedia("(max-width:800px)").matches ? 0 : (i < 2 ? 14 : -14);
-  card.onpointermove = e => {
-    if (e.pointerType !== "mouse") return;
-    const r = card.getBoundingClientRect();
-    card.style.transform = `perspective(900px) rotateY(${base() + ((e.clientX - r.left) / r.width - .5) * 16}deg) rotateX(${-((e.clientY - r.top) / r.height - .5) * 16}deg)`;
-  };
-  card.onpointerleave = () => card.style.transform = "";
-  card.onclick = e => { if (!e.target.closest("a")) location.href = registerUrl(t); };
-
   const b = make($("#picker"), "a", `<img class="logo" src="${t.logo}" alt="">${t.name}`);
   b.href = registerUrl(t); b.style.setProperty("--c", t.color);
   b.onpointerenter = b.onfocus = () => setCupColor(t.color);
 });
+
+function resultWinner(pair, result) {
+  if (!pair?.[0] || !pair?.[1] || !result) return null;
+  const score = result.score?.[0] === result.score?.[1] ? result.pens : result.score;
+  return !score || score[0] === score[1] ? null : pair[score[0] > score[1] ? 0 : 1];
+}
+
+function champion() {
+  const tournament = CONFIG.tournament || {}, draw = tournament.draw;
+  if (!draw || !tournament.final) return null;
+  const semi1 = resultWinner([draw[0], draw[1]], tournament.sf1);
+  const semi2 = resultWinner([draw[2], draw[3]], tournament.sf2);
+  return CONFIG.teams.find(t => t.tag === resultWinner([semi1, semi2], tournament.final));
+}
+
+const championTeam = champion(), final = CONFIG.tournament?.final;
+if (championTeam) {
+  const logo = $("#winner-logo"), name = $("#winner-title"), result = $("#winner-result");
+  logo.src = championTeam.logo; logo.alt = `${championTeam.name} crest`;
+  name.textContent = championTeam.name; name.style.color = championTeam.color;
+  result.textContent = `Grand Final · ${final.score[0]}–${final.score[1]}${final.pens ? ` (${final.pens[0]}–${final.pens[1]} pens)` : ""}`;
+  $("#teams").style.setProperty("--c", championTeam.color);
+}
 CONFIG.days.forEach(([day, items]) => make($("#days"), "div", `<h3>${day}</h3>${items.map((i, n) => `<p><b>0${n + 1}</b>${i}</p>`).join("")}`));
 
 function burst(color, from) {
